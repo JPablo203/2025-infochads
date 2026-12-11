@@ -45,7 +45,7 @@ HyperJumpEffect class >> with: aParsecValue andParsec: jumps [
 	^self new initializeWith: aParsecValue andParsec: jumps
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 HyperJumpEffect >> applyToSpaceShip: aPosition [
 
 	| aDisplacement |
@@ -55,7 +55,7 @@ HyperJumpEffect >> applyToSpaceShip: aPosition [
 	^ Position at: aPosition + (aDisplacement/parsecsPerCell) withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 HyperJumpEffect >> initializeWith: aParsecValue andParsec: jumps [
 
 	parsecsPerCell := aParsecValue.

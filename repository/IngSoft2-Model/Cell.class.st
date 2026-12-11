@@ -14,7 +14,7 @@ Cell class >> has: effect [
 	^ self new initializeWithA: effect 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions [
 
 	spaceShipPositions
@@ -24,20 +24,20 @@ Cell >> affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions [
 					  (spaceShipPositions at: aSpaceShip id) position))
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> affectTheShieldOf: aSpaceShip [
 
 	effect damageShield ifTrue: [ aSpaceShip loseShield ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> affectTheShieldOfAll: spaceShips [
 
 	effect damageAllShields ifTrue: [
 		spaceShips do: [ :ship | ship loseShield ] ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> dontAffect: aSpaceShip butInstedAffectAll: spaceShips thatArePlacedIn: spaceShipPositions [
 
 	spaceShips do: [ :ship |
@@ -55,11 +55,10 @@ Cell >> effect [
 	^ effect 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> giveCardToShip: aSpaceShip [
 
-	aSpaceShip drawCard: (effect giveCardToShip).
-					  
+	effect giveCardToShip: aSpaceShip
 ]
 
 { #category : 'initialization' }
@@ -68,17 +67,40 @@ Cell >> initializeWithA: anEffect [
 	effect := anEffect
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'testing' }
+Cell >> isWormHole [
+
+	^ effect isWormHole
+]
+
+{ #category : 'converting' }
+Cell >> reversed [
+
+	^ CellReversed wrapping: self
+]
+
+{ #category : 'accessing' }
 Cell >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
 
-	self affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions.
-	self giveCardToShip: aSpaceShip.
+	self affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions. "BH,HP,HSP"
+	self giveCardToShip: aSpaceShip. "CG"
 	self
 		dontAffect: aSpaceShip
 		butInstedAffectAll: spaceShips
 		thatArePlacedIn: spaceShipPositions.
+	"AtmB,"
 
 	self affectTheShieldOf: aSpaceShip.
 
 	self affectTheShieldOfAll: spaceShips
+]
+
+{ #category : 'accessing' }
+Cell >> takeWormHoleActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
+
+	effect isWormHole ifTrue: [
+		self
+			takeActionOver: aSpaceShip
+			or: spaceShips
+			thatArePlaced: spaceShipPositions ]
 ]

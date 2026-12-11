@@ -25,13 +25,13 @@ BlackHoleEffect class >> withBackTrack: aDesplacement [
 	^ self new initializeWith: aDesplacement
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 BlackHoleEffect >> applyToSpaceShip: aPosition [
 
 	^ Position at: aPosition - desplacement withLaps: 0.
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 BlackHoleEffect >> initializeWith: aDesplacement [
 
 	desplacement := aDesplacement

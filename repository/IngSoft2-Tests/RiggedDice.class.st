@@ -22,7 +22,7 @@ RiggedDice >> isEmpty [
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 RiggedDice >> toss [
 
 	| movement |

@@ -20,7 +20,7 @@ CardDeck class >> withCards: fixedCards [
 ^self new initializeWith: fixedCards.
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 CardDeck >> availableCards [
 
 	^ {
@@ -32,7 +32,7 @@ CardDeck >> availableCards [
 		  Mercenary new }
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 CardDeck >> drawRandomCard [
 	
 	fixedDeck notEmpty ifTrue: [^fixedDeck removeFirst ].

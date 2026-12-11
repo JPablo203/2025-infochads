@@ -61,13 +61,22 @@ Game >> addPermanentEffect: anEffect to: anAffectedShip [
 	| targetShips |
 	
 	targetShips :=self getTarget: anAffectedShip.
-	targetShips do: [ :ship | ship apply: anEffect ].
-	
-	lastCardEffect:= anEffect.
-	
+	targetShips do: [ :ship | ship apply: anEffect ].	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
+Game >> adjustAllShipLimits [
+
+	spaceShips do: [ :ship |
+		self
+			sumTo: ship
+			the:
+			(board
+				 limitAdjustmentAt: (spaceShipPositions at: ship id)
+				 with: laps) ]
+]
+
+{ #category : 'accessing' }
 Game >> affectedRoll: aDiceRoll of:aSpaceShip [
 
 	| extraPositionsByEffect |
@@ -75,7 +84,7 @@ Game >> affectedRoll: aDiceRoll of:aSpaceShip [
 	^aDiceRoll + extraPositionsByEffect
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> applyBattleResultWithLoser: aLoser [
 
 	self lostBattle: aLoser.
@@ -84,43 +93,26 @@ Game >> applyBattleResultWithLoser: aLoser [
 			self lostBattle: mercenaryShip getAlly ] ]
 ]
 
-{ #category : 'as yet unclassified' }
-Game >> applyEffect: aCardEffect to: anAffectedShip [
-
-	| effectiveCard targetShips |
-	self validateRedo: aCardEffect.
-
-	effectiveCard := aCardEffect resolveCardWith: lastCardEffect.
-
-	self applyRepeat: anAffectedShip to: aCardEffect.
-
-	targetShips := self getTarget: anAffectedShip.
-
-	targetShips do: [ :ship | ship apply: effectiveCard ].
-
-	lastCardEffect := self updateLastCarEffect: aCardEffect
-]
-
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> applyLastCardEffectFrom: aShip to: anAffectedShip [
 
 	lastCardEffect isBlankCard ifTrue: [
 		Error signal:
 			'Redo Card not Used. No Card Effect Has Been Used Before Redo.' ].
-	lastCardEffect class new applyTo: self from: aShip applyTo: anAffectedShip
+	lastCardEffect applyTo: self from: aShip applyTo: anAffectedShip
 ]
 
-{ #category : 'as yet unclassified' }
-Game >> applyRepeat: anAffectedShip to: aCardEffect [
-
-	aCardEffect isRepeat ifTrue: [
-		board
-			applyLastEffectPowerUpUponA: (spaceShips at: anAffectedShip)
-			andAll: spaceShips
-			andIts: spaceShipPositions ]
+{ #category : 'accessing' }
+Game >> applyReversePolarityOfCell: aCellIndex [
+	
+	board reversePolarityAt: aCellIndex.
+	
+	
+	
+	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> battleBetween: aSpaceShip1 and: aSpaceShip2 [
 
 	| throwSpaceShip1 throwSpaceShip2 winner loser  throwMercenary2 throwMercenary1|
@@ -149,13 +141,12 @@ Game >> battleBetween: aSpaceShip1 and: aSpaceShip2 [
 	self applyBattleResultWithLoser: loser
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> chooseMercenary: aMercenarySpaceShip for: aSpaceShip [
 	
 	| employerShip mercShip |
 	employerShip := spaceShips at: aSpaceShip.
 	mercShip := spaceShips at: aMercenarySpaceShip.
-	(spaceShips  anySatisfy: [ :ship | ship getMercenary anySatisfy:[:contract | contract getAlly = mercShip] ]).
 	employerShip setMercenary: mercShip .
 ]
 
@@ -175,16 +166,22 @@ Game >> create: aNumberOfSpaceShips [
 		spaceShipPositions at: id put: aPosition ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> drawCardFor: aSpaceShip [
 
 	(spaceShips at: aSpaceShip) drawCard: deck drawRandomCard.
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getCardDeckSizeOf: aShip [
 
 	^ (spaceShips at: aShip) getShipDeck 
+]
+
+{ #category : 'accessing' }
+Game >> getMercenaryAmountFrom: aShipId [
+
+	^ (spaceShips at: aShipId) getMercenary size
 ]
 
 { #category : 'informationTest' }
@@ -202,13 +199,13 @@ Game >> getRanking [
 	^ (ranking collect: [ :each | each id ]) asArray
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getShipHands [
 
 	^(spaceShips allSatisfy: [ :ship | ship getShipDeck = 2 ])
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getTarget: anAffectedShip [
 
 	^ anAffectedShip = 0
@@ -216,7 +213,7 @@ Game >> getTarget: anAffectedShip [
 		  ifFalse: [ Array with: (spaceShips at: anAffectedShip) ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> giveInitialCardsToShips [
 
 	spaceShips do: [ :ship |
@@ -263,7 +260,7 @@ Game >> lapOf: aSpaceShipID [
 	^ (spaceShipPositions at: aSpaceShipID) lap
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> lookForBattle: aSpaceShip [
 
 	| opponentShip |
@@ -276,7 +273,7 @@ Game >> lookForBattle: aSpaceShip [
 		self battleBetween: aSpaceShip and: opponentShip ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> lostBattle: aSpaceShip [
 
 	spaceShipPositions
@@ -287,24 +284,26 @@ Game >> lostBattle: aSpaceShip [
 	aSpaceShip loseShield
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> mercenaryThrowsFor: aSpaceShip [
 
 	| totalThrow |
 	totalThrow := 0.
 	aSpaceShip getMercenary do: [ :mercenary |
-		totalThrow := totalThrow + diceSet toss ].
+		totalThrow := mercenary modifyThrow: totalThrow using: diceSet ].
 	^ totalThrow
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> move: aSpaceShip after: aDiceRoll [
 
 	| aDiceRollWithEffect |
 	(self skippingTurn: aSpaceShip after: aDiceRoll) ifTrue: [ ^ self ].
-	
-	aDiceRollWithEffect:=self affectedRoll:aDiceRoll of:aSpaceShip.
-	self sumTo: aSpaceShip the: (Position at: aDiceRollWithEffect withLaps: 0).
+
+	aDiceRollWithEffect := self affectedRoll: aDiceRoll of: aSpaceShip.
+	self
+		sumTo: aSpaceShip
+		the: (Position at: aDiceRollWithEffect withLaps: 0).
 
 	self sumTo: aSpaceShip the: (board
 			 limitAdjustmentAt: (spaceShipPositions at: aSpaceShip id)
@@ -315,20 +314,19 @@ Game >> move: aSpaceShip after: aDiceRoll [
 		andAll: spaceShips
 		andIts: spaceShipPositions.
 
-	self
-		replacePositionOf: aSpaceShip
-		with:
-		(board positionAfterWormHole: (spaceShipPositions at: aSpaceShip id)).
+	self adjustAllShipLimits.
 
-	spaceShips do: [ :ship |
-		self sumTo: ship the: (board
-				 limitAdjustmentAt: (spaceShipPositions at: ship id)
-				 with: laps) ].
+	board
+		applyWormHoleUponA: aSpaceShip
+		andAll: spaceShips
+		andIts: spaceShipPositions.
+
+	self adjustAllShipLimits.
 
 	self lookForBattle: aSpaceShip
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> obtainOponentShip: aSpaceShip [
 
 	| otherShips |
@@ -350,12 +348,14 @@ Game >> positionOf: aSpaceShipID [
 ]
 
 { #category : 'removing' }
-Game >> removePermanentEffect: anEffect [
+Game >> removePermanentEffect: anEffect from: aShipIndex [
 
-	spaceShips do: [ :ship | ship removeEffect: anEffect ].
+	aShipIndex = 0
+		ifTrue: [ spaceShips do: [ :ship | ship removeEffect: anEffect ] ]
+		ifFalse: [ (spaceShips at: aShipIndex) removeEffect: anEffect ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> repeatLastCellEffectOn: anAffectedShip [
 
 	board
@@ -364,14 +364,24 @@ Game >> repeatLastCellEffectOn: anAffectedShip [
 		andIts: spaceShipPositions
 ]
 
-{ #category : 'as yet unclassified' }
-Game >> replacePositionOf: aSpaceShip with: aPosition [
+{ #category : 'accessing' }
+Game >> reversePermanentEffect: anEffect from: aShipIndex [
 
-	spaceShipPositions
-		at: aSpaceShip id
-		put:
-		((spaceShipPositions at: aSpaceShip id) replacePositionWith:
-			 aPosition)
+	| effectApplied |
+	effectApplied := aShipIndex = 0
+		                 ifTrue: [
+		                 spaceShips anySatisfy: [ :ship |
+			                 ship hasBeenApplied: anEffect ] ]
+		                 ifFalse: [
+		                 (spaceShips at: aShipIndex) hasBeenApplied:
+			                 anEffect ].
+
+	effectApplied ifFalse: [
+		Error signal:
+			'Cannot use Reversal: The targeted permanent effect is not active on the selected Ship/s.' ].
+	aShipIndex = 0
+		ifTrue: [ spaceShips do: [ :ship | ship reverseEffect: anEffect ] ]
+		ifFalse: [ (spaceShips at: aShipIndex) reverseEffect: anEffect ]
 ]
 
 { #category : 'informationTest' }
@@ -380,7 +390,7 @@ Game >> shieldOf: aSpaceShipID [
 	^ (spaceShips at: aSpaceShipID) getShield
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> skippingTurn: aSpaceShip after: aDiceRoll [
 
 	^ aSpaceShip skipTurns or: (aSpaceShip skipATurn: aDiceRoll)
@@ -401,7 +411,7 @@ Game >> start [
 		aDiceRoll := diceSet toss ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> sumTo: aSpaceShip the: aPosition [
 
 	spaceShipPositions
@@ -409,15 +419,7 @@ Game >> sumTo: aSpaceShip the: aPosition [
 		put: ((spaceShipPositions at: aSpaceShip id) sumTo: aPosition)
 ]
 
-{ #category : 'as yet unclassified' }
-Game >> updateLastCarEffect: aCardEffect [
-
-	^ aCardEffect isRedo
-		  ifFalse: [ aCardEffect ]
-		  ifTrue: [ lastCardEffect ]
-]
-
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> updateNextShipToMove: spaceShipID [
 
 	nextSpaceShipToMove := spaceShipID + 1.
@@ -425,23 +427,19 @@ Game >> updateNextShipToMove: spaceShipID [
 		nextSpaceShipToMove := 1 ]
 ]
 
-{ #category : 'as yet unclassified' }
-Game >> useCard: aCardEffect from: aShip applyTo: affectedShip [
+{ #category : 'accessing' }
+Game >> useCard: aCardEffect from: aShip applyTo: affectedShipOrCellIndex [
 
 	((spaceShips at: aShip) checkForCard: aCardEffect) ifFalse: [
 		Error signal: 'Card is not in ship hand' ].
 
-	aCardEffect applyTo: self from: aShip  applyTo: affectedShip .
+	aCardEffect
+		applyTo: self
+		from: aShip
+		applyTo: affectedShipOrCellIndex.
 
 	aCardEffect isApplicable ifTrue: [
-		(spaceShips at: aShip) removeCardFromDeck: aCardEffect ]
-]
-
-{ #category : 'as yet unclassified' }
-Game >> validateRedo: aCardEffect [
-
-	(lastCardEffect isBlankCard and: aCardEffect isRedo) ifFalse: [ ^ self ].
-	aCardEffect isApplicable: false.
-	Error signal:
-		'Redo Card not Used. No Card Effect Has Been Used Before Redo.'
+		(spaceShips at: aShip) removeCardFromDeck: aCardEffect ].
+	aCardEffect canBeRecordedAsLastEffect ifTrue: [
+		lastCardEffect := aCardEffect ]
 ]

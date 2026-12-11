@@ -8,13 +8,13 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Mercenary >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	aGame addPermanentEffect: self to: aTarget
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Mercenary >> getAlly [
 
 	^ ally
@@ -32,7 +32,13 @@ Mercenary >> isMercenary [
 	^ true
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
+Mercenary >> modifyThrow: aTotalThrow using: aDiceSet [
+
+	^ aTotalThrow + aDiceSet toss
+]
+
+{ #category : 'accessing' }
 Mercenary >> signContract: aMercenarySpaceShip [
 
 	ally := aMercenarySpaceShip

@@ -5,32 +5,44 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> applyToAllSpaceShips: aPosition [
 
 	^ Position at: aPosition withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> applyToSpaceShip: aPosition [
 
 	^ Position at: aPosition withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> damageAllShields [
 
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> damageShield [
 
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
-Effect >> giveCardToShip [
+{ #category : 'accessing' }
+Effect >> giveCardToShip: aSpaceShip [
 
-	^ self
+	"Los efectos no otorgan cartas"
+]
+
+{ #category : 'testing' }
+Effect >> isGlobal [
+
+	^ false
+]
+
+{ #category : 'testing' }
+Effect >> isWormHole [
+
+	^ false
 ]

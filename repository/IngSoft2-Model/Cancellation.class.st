@@ -8,32 +8,20 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cancellation >> applyTo: aGame from: aShip applyTo: aTarget [
 
-	aGame removePermanentEffect: removedEffect
+	aGame removePermanentEffect: removedEffect from: aTarget
 ]
 
-{ #category : 'testing' }
-Cancellation >> canBePlayedAtAnyMoment [
-
-	^ true
-]
-
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cancellation >> effectTypeToCancel: effectToRemove [
 
 	removedEffect := effectToRemove
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cancellation >> getEffect [
 
 	^ removedEffect
-]
-
-{ #category : 'testing' }
-Cancellation >> isCancellation [
-
-	^ true
 ]

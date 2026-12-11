@@ -11,34 +11,28 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Card >> affectsMovement [
 
-	^ false
+	^ 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Card >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	self subclassResponsibility
 ]
 
 { #category : 'testing' }
-Card >> canBePlayedAtAnyMoment [
+Card >> canBeRecordedAsLastEffect [
 
-	^ false
+	^ true
 ]
 
 { #category : 'accessing' }
 Card >> isApplicable [
 
 	^ isApplicable ifNil: [ true ]
-]
-
-{ #category : 'accessing' }
-Card >> isApplicable: aBoolean [
-
-	isApplicable := aBoolean
 ]
 
 { #category : 'testing' }
@@ -48,37 +42,31 @@ Card >> isBlankCard [
 ]
 
 { #category : 'testing' }
-Card >> isCancellation [
+Card >> isMercenary [
 
 	^ false
 ]
 
 { #category : 'testing' }
-Card >> isInstant [
+Card >> isReverse [
 
 	^ false
 ]
 
-{ #category : 'testing' }
-Card >> isPermanent [
-
-	^ false
-]
-
-{ #category : 'testing' }
-Card >> isRedo [
-
-	^ false
-]
-
-{ #category : 'testing' }
-Card >> isRepeat [
-
-	^ false
-]
-
-{ #category : 'as yet unclassified' }
-Card >> resolveCardWith: aPreviousCard [
+{ #category : 'accessing' }
+Card >> originalCard [
 
 	^ self
+]
+
+{ #category : 'converting' }
+Card >> reversed [
+
+	^ Reversal reversing: self
+]
+
+{ #category : 'accessing' }
+Card >> targetIndexBasedOn: aTargetIndex [
+
+	^ aTargetIndex
 ]

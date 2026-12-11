@@ -5,13 +5,13 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Speed >> affectsMovement [
 
-	^ true
+	^ 1
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Speed >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	aGame addPermanentEffect: self to: aTarget

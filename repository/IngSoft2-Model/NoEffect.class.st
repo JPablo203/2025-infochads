@@ -5,7 +5,7 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 NoEffect >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
 	"No hace nada porque es un casillero sin efecto"
 ]

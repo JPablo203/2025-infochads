@@ -8,16 +8,16 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Redo >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	aGame applyLastCardEffectFrom: aShip to: aTarget
 ]
 
 { #category : 'testing' }
-Redo >> canBePlayedAtAnyMoment [
+Redo >> canBeRecordedAsLastEffect [
 
-	^ true
+	^ false
 ]
 
 { #category : 'accessing' }

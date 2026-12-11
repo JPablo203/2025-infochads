@@ -47,38 +47,20 @@ SpaceShip >> canBattle [
 	^ shield > 0 and: loseTurn = 0
 ]
 
-{ #category : 'target resize' }
-SpaceShip >> cancellationCardEffect: aCardEffect [
-
-	| effectToRemove |
-	aCardEffect isCancellation ifFalse: [ ^ false ].
-	effectToRemove := effects
-		                  detect: [ :each | each = aCardEffect getEffect ]
-		                  ifNone: [
-			                  aCardEffect isApplicable: false.
-			                  Error signal:
-				                  'There is no Permanent effect active, Cancelleation Card not Used.' ].
-
-	effects remove: effectToRemove.
-	^ true
-]
-
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> checkForCard: aCardEffect [
-	
-	
-	^hand anySatisfy: [ :effect | effect class = aCardEffect class ].
-	
-	
+
+	^ hand anySatisfy: [ :effect |
+		  effect == aCardEffect or: [ effect class = aCardEffect class ] ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> drawCard: aCard [
 
 	hand add: aCard
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> getMercenary [
 
 	
@@ -91,10 +73,16 @@ SpaceShip >> getShield [
 	^ shield
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> getShipDeck [
 
 	^ hand size
+]
+
+{ #category : 'testing' }
+SpaceShip >> hasBeenApplied: anEffect [
+
+	^ effects anySatisfy: [ :effect | effect = anEffect ]
 ]
 
 { #category : 'testing' }
@@ -135,21 +123,14 @@ SpaceShip >> rechargableShield: aDiceRoll [
 			'The Shield is already full, it cant be recharged.' ]
 ]
 
-{ #category : 'target resize' }
-SpaceShip >> redoCardEffect: aCardEffect [
-
-	aCardEffect isRedo ifTrue: [
-		effects add: (aCardEffect getLastCardEffect).
-		^ true ].
-	^ false
-]
-
 { #category : 'removing' }
 SpaceShip >> removeCardFromDeck: aCardEffect [
 
 	| aCardToRemove |
-	aCardToRemove:= hand detect:[:aCard | aCard class = aCardEffect class].
-	hand remove:aCardToRemove
+	aCardToRemove := hand
+		detect: [ :aCard | aCard == aCardEffect ]
+		ifNone: [ hand detect: [ :aCard | aCard class = aCardEffect class ] ].
+	hand remove: aCardToRemove
 ]
 
 { #category : 'target resize' }
@@ -157,7 +138,7 @@ SpaceShip >> removeEffect: aCardEffect [
 
 	| effectToRemove |
 	effectToRemove := effects
-		                  detect: [ :each | each = aCardEffect ]
+		                  detect: [ :each | each originalCard == aCardEffect originalCard ]
 		                  ifNone: [
 			                  Error signal:
 				                  'There is no Permanent effect active, Cancelleation Card not Used.' ].
@@ -165,11 +146,24 @@ SpaceShip >> removeEffect: aCardEffect [
 	effects remove: effectToRemove
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
+SpaceShip >> reverseEffect: anEffectToReverse [
+
+	| oldEffect reversedEffect |
+	oldEffect := effects
+		             detect: [ :effect | effect = anEffectToReverse ]
+		             ifNone: [ ^ self ].
+
+	reversedEffect := oldEffect reversed.
+	effects remove: oldEffect.
+	effects add: reversedEffect
+]
+
+{ #category : 'accessing' }
 SpaceShip >> searchForIncrementalEffect [
 
 	| incrementalEffects |
-	incrementalEffects := effects count: [ :anEffect | anEffect affectsMovement  ].
+	incrementalEffects := effects inject: 0 into:[:total :anEffect | total + anEffect affectsMovement].
 
 	^ incrementalEffects
 ]

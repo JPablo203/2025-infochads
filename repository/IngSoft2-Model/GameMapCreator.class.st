@@ -39,7 +39,7 @@ GameMapCreator >> blackHoleCellsWith: aPercentage and: aDesplacement [
 	rawCellDistribution := rawCellDistribution , newCells
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> calculateConversion: aParsecValue and: aLightYear [
 
 	| result |
@@ -51,14 +51,14 @@ GameMapCreator >> calculateConversion: aParsecValue and: aLightYear [
 	^ aParsecValue // boardSize
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> cardGiverWithPercentage: aPercentage and: aCardDeck [
 
 	1 to: aPercentage do: [ :cell |
 	rawCellDistribution add: (Cell has: (CardGiverEffect with: aCardDeck )) ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> createBoardWithCellConfiguration: aConfigDice andSize: aBoardSize [
 
 	boardSize := aBoardSize.
@@ -68,7 +68,7 @@ GameMapCreator >> createBoardWithCellConfiguration: aConfigDice andSize: aBoardS
 	^ self extractSample
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> extractSample [
 
 	| netCellDistibution |
@@ -78,7 +78,7 @@ GameMapCreator >> extractSample [
 	^ self addNormalCellAtBeguiningAndEndOfBoard: netCellDistibution
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> generateUniverse: aConfigDice [
 
 	| probabilities aSharedDeck |
@@ -157,7 +157,7 @@ GameMapCreator >> normalCellsWithPercentage: aPercentage [
 	rawCellDistribution add: (Cell has: NoEffect new) ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> obtainNextDisplacement: aConfigDice [
 
 	| results throw |
@@ -170,20 +170,20 @@ GameMapCreator >> obtainNextDisplacement: aConfigDice [
 	^ results
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> obtainProbabilities: aConfigureDice [
 
 	^ (1 to: 7) collect: [ :effect | aConfigureDice toss ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> randomCellPicking [
 
     ^ (1 to: boardSize) collect: [ :cell |
           rawCellDistribution at: ((1 to: 100) atRandom) ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 GameMapCreator >> theProbabilitiesMustSum100: percentajes [
 
 	(percentajes sum: [ :proba | proba ]) = 100 ifFalse: [
