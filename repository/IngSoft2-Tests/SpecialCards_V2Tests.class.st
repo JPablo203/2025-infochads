@@ -16,6 +16,177 @@ SpecialCards_V2Tests >> should: anErrorBlock raise: anErrorClass withMessageText
 ]
 
 { #category : 'tests' }
+SpecialCards_V2Tests >> testDoubleReversalOnAccelerationRestoresOriginalBonus [
+
+	| aGame aDiceSet aBoard accelerationCard reversal1 reversal2 |
+	"Acceleration (+1 a todos) revertido dos veces vuelve a sumar +1.
+	 Turno 1 (Nave 1): 1 + (2 + 1) = 4.
+	 Turno 2 (Nave 2): 1 + (9 + 1) = 11 -> completa la vuelta y gana."
+	aDiceSet := RiggedDice new initializeWith: { 2. 9 }.
+	aBoard := Board
+		          withSize: 10
+		          composedOf: (WormHole startingAt: 1 endingAt: 1)
+		          andACellConfiguration: {  }.
+	accelerationCard := Acceleration new.
+	reversal1 := Reversal reversing: accelerationCard.
+	reversal2 := Reversal reversing: accelerationCard.
+	aGame := Game
+		         playedIn: aBoard
+		         by: 2
+		         throwing: aDiceSet
+		         wonAfter: 1
+		         withDeck: {
+				         accelerationCard.
+				         reversal2.
+				         reversal1 }.
+
+	aGame useCard: accelerationCard from: 1 applyTo: 0.
+	aGame useCard: reversal1 from: 2 applyTo: 0.
+	aGame useCard: reversal2 from: 1 applyTo: 0.
+	aGame start.
+
+	self assert: (aGame positionOf: 1) equals: 4.
+	self assert: (aGame positionOf: 2) equals: 10.
+	self assert: (aGame isOver).
+]
+
+{ #category : 'tests' }
+SpecialCards_V2Tests >> testDoubleReversePolarityOnSameCellRestoresNormalBehavior [
+
+	| aGame aDiceSet aBoard reversePolarity1 reversePolarity2 aConfigureDiceSet reversePolarity3 |
+	"Casillero 4 tiene BlackHole (-4). Se aplica ReversePolarity dos veces sobre 4 -> vuelve a afectar a Nave 1.
+	 Turno 1 (Nave 1): 1 + 3 = 4 -> BlackHole (-4) -> vuelve a 1.
+	 Turno 2 (Nave 2): 1 + 10 = 11 -> pasa la meta en tablero de 10 y gana."
+	aDiceSet := RiggedDice new initializeWith: { 3. 10 }.
+	aConfigureDiceSet := RiggedDice new initializeWith:
+		                     { 0. 100. 0. 0. 0. 0. 0. 100. 0. 3. 30. 20. 10.
+		                     6. 4. 2. 5. 7 }.
+	aBoard := Board
+		          withSize: 50
+		          composedOf: (WormHole startingAt: 1 endingAt: 1)
+		          andACellConfiguration: aConfigureDiceSet.
+	reversePolarity1 := ReversePolarity new.
+	reversePolarity2 := ReversePolarity new.
+	reversePolarity3 := ReversePolarity new.
+	aGame := Game
+		         playedIn: aBoard
+		         by: 2
+		         throwing: aDiceSet
+		         wonAfter: 1
+		         withDeck: {
+				         reversePolarity1.
+				         reversePolarity3.
+				         reversePolarity2 }.
+
+	aGame useCard: reversePolarity1 from: 1 applyTo: 4.
+	aGame useCard: reversePolarity2 from: 2 applyTo: 4.
+	aGame start.
+
+	self assert: (aGame positionOf: 1) equals: 1.
+	self assert: (aGame positionOf: 2) equals: 7
+]
+
+{ #category : 'tests' }
+SpecialCards_V2Tests >> testRedoAfterReversalRepeatsReversalEffect [
+
+	| aGame aDiceSet aBoard speed1 dummyCard reversalCard redoCard |
+	"Reparto en bloque: Nave 1 recibe { speed1. carta random } y Nave 2 recibe { reversalCard. redoCard }.
+	 Nave 1 juega speed1 sobre sí misma. Nave 2 revierte speed1 y luego usa Redo sobre Nave 1 (restaurando +1).
+	 Turno 1 (Nave 1): 1 + (4 + 1) = 6.
+	 Turno 2 (Nave 2): 1 + 10 = 11 -> completa la vuelta."
+	aDiceSet := RiggedDice new initializeWith: { 4. 10 }.
+	aBoard := Board
+		          withSize: 10
+		          composedOf: (WormHole startingAt: 1 endingAt: 1)
+		          andACellConfiguration: {  }.
+	speed1 := Speed new.
+	dummyCard := Speed new.
+	reversalCard := Reversal reversing: speed1.
+	redoCard := Redo new.
+	aGame := Game
+		         playedIn: aBoard
+		         by: 2
+		         throwing: aDiceSet
+		         wonAfter: 2
+		         withDeck: {
+				         speed1.
+				         Speed new.
+				         reversalCard.
+				         redoCard }.
+
+	aGame useCard: speed1 from: 1 applyTo: 1.
+	aGame useCard: reversalCard from: 2 applyTo: 1.
+	aGame useCard: redoCard from: 2 applyTo: 1.
+	aGame start.
+
+	self assert: (aGame positionOf: 1) equals: 6.
+	self assert: (aGame positionOf: 2) equals: 1
+]
+
+{ #category : 'tests' }
+SpecialCards_V2Tests >> testRedoAfterReversePolarityRepeatsReversePolarityOnAnotherCell [
+
+	| aGame aDiceSet aBoard reversePolarityCard redoCard aConfigureDiceSet |
+	"Casilleros 4 y 5 tienen BlackHole (-4). Nave 1 invierte el 4 con ReversePolarity y el 5 con Redo.
+	 Turno 1 (Nave 1): 1 + 3 = 4 (invertido -> Nave 1 queda en 4, Nave 2 recibe -4 y queda en 1).
+	 Turno 2 (Nave 2): 1 + 4 = 5 (invertido -> Nave 2 queda en 5, Nave 1 recibe -4 y vuelve a 1).
+	 Turno 3 (Nave 1): 1 + 10 = 11 -> completa la vuelta"
+	aDiceSet := RiggedDice new initializeWith: { 3. 4. 10 }.
+	aConfigureDiceSet := RiggedDice new initializeWith:
+		                     { 0. 100. 0. 0. 0. 0. 0. 100. 0. 3. 30. 20. 10.
+		                     6. 4. 2. 5. 7 }.
+	aBoard := Board
+		          withSize: 10
+		          composedOf: (WormHole startingAt: 1 endingAt: 1)
+		          andACellConfiguration: aConfigureDiceSet .
+	reversePolarityCard := ReversePolarity new.
+	redoCard := Redo new.
+	aGame := Game
+		         playedIn: aBoard
+		         by: 2
+		         throwing: aDiceSet
+		         wonAfter: 2
+		         withDeck: {
+				         reversePolarityCard.
+				         redoCard }.
+
+	aGame useCard: reversePolarityCard from: 1 applyTo: 4.
+	aGame useCard: redoCard from: 1 applyTo: 5.
+	aGame start.
+
+	self assert: (aGame positionOf: 1) equals: 1.
+	self assert: (aGame positionOf: 2) equals: 5
+]
+
+{ #category : 'tests' }
+SpecialCards_V2Tests >> testReversePolarityOnWormHoleEntryAffectsOtherShipsAndLeavesExitNormal [
+
+	| aGame aDiceSet aBoard reversePolarityCard |
+	"WormHole entre 3 y 10. Nave 1 cae en 3 (invertido): Nave 1 se queda en 3 y Nave 2 es teletransportada a 10.
+	 Luego Nave 2 cae en 3 en su turno? No, Nave 2 queda en 10. Probamos además que la salida en 10 siga normal."
+	aDiceSet := RiggedDice new initializeWith: { 2. 1.}.
+	aBoard := Board
+		          withSize: 20
+		          composedOf: (WormHole startingAt: 3 endingAt: 10)
+		          andACellConfiguration: {  }.
+	reversePolarityCard := ReversePolarity new.
+	aGame := Game
+		         playedIn: aBoard
+		         by: 2
+		         throwing: aDiceSet
+		         wonAfter: 2
+		         withDeck: { reversePolarityCard }.
+
+	aGame useCard: reversePolarityCard from: 1 applyTo: 3.
+	aGame start.
+
+	"Turno 1 (Nave 1): 1 + 2 = 3 (WormHole invertido -> Nave 1 queda en 3, Nave 2 va a 10)"
+	"Turno 2 (Nave 2): 10 + 1 = 11"
+	self assert: (aGame positionOf: 1) equals: 3.
+	self assert: (aGame positionOf: 2) equals: 11
+]
+
+{ #category : 'tests' }
 SpecialCards_V2Tests >> testWhenReversalCardIsAppliedButNoPermanentCardHasBeenUsed [
 
 	| aGame aDiceSet aBoard speedCard reversalCard |
