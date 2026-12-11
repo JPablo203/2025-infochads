@@ -64,7 +64,7 @@ Game >> addPermanentEffect: anEffect to: anAffectedShip [
 	targetShips do: [ :ship | ship apply: anEffect ].	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> adjustAllShipLimits [
 
 	spaceShips do: [ :ship |
@@ -76,7 +76,7 @@ Game >> adjustAllShipLimits [
 				 with: laps) ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> affectedRoll: aDiceRoll of:aSpaceShip [
 
 	| extraPositionsByEffect |
@@ -84,7 +84,7 @@ Game >> affectedRoll: aDiceRoll of:aSpaceShip [
 	^aDiceRoll + extraPositionsByEffect
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> applyBattleResultWithLoser: aLoser [
 
 	self lostBattle: aLoser.
@@ -93,7 +93,7 @@ Game >> applyBattleResultWithLoser: aLoser [
 			self lostBattle: mercenaryShip getAlly ] ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> applyLastCardEffectFrom: aShip to: anAffectedShip [
 
 	lastCardEffect isBlankCard ifTrue: [
@@ -102,7 +102,7 @@ Game >> applyLastCardEffectFrom: aShip to: anAffectedShip [
 	lastCardEffect applyTo: self from: aShip applyTo: anAffectedShip
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> applyReversePolarityOfCell: aCellIndex [
 	
 	board reversePolarityAt: aCellIndex.
@@ -112,7 +112,7 @@ Game >> applyReversePolarityOfCell: aCellIndex [
 	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> battleBetween: aSpaceShip1 and: aSpaceShip2 [
 
 	| throwSpaceShip1 throwSpaceShip2 winner loser  throwMercenary2 throwMercenary1|
@@ -141,7 +141,7 @@ Game >> battleBetween: aSpaceShip1 and: aSpaceShip2 [
 	self applyBattleResultWithLoser: loser
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> chooseMercenary: aMercenarySpaceShip for: aSpaceShip [
 	
 	| employerShip mercShip |
@@ -166,19 +166,19 @@ Game >> create: aNumberOfSpaceShips [
 		spaceShipPositions at: id put: aPosition ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> drawCardFor: aSpaceShip [
 
 	(spaceShips at: aSpaceShip) drawCard: deck drawRandomCard.
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getCardDeckSizeOf: aShip [
 
 	^ (spaceShips at: aShip) getShipDeck 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getMercenaryAmountFrom: aShipId [
 
 	^ (spaceShips at: aShipId) getMercenary size
@@ -199,13 +199,13 @@ Game >> getRanking [
 	^ (ranking collect: [ :each | each id ]) asArray
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getShipHands [
 
 	^(spaceShips allSatisfy: [ :ship | ship getShipDeck = 2 ])
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> getTarget: anAffectedShip [
 
 	^ anAffectedShip = 0
@@ -213,7 +213,7 @@ Game >> getTarget: anAffectedShip [
 		  ifFalse: [ Array with: (spaceShips at: anAffectedShip) ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> giveInitialCardsToShips [
 
 	spaceShips do: [ :ship |
@@ -260,7 +260,7 @@ Game >> lapOf: aSpaceShipID [
 	^ (spaceShipPositions at: aSpaceShipID) lap
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> lookForBattle: aSpaceShip [
 
 	| opponentShip |
@@ -273,7 +273,7 @@ Game >> lookForBattle: aSpaceShip [
 		self battleBetween: aSpaceShip and: opponentShip ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> lostBattle: aSpaceShip [
 
 	spaceShipPositions
@@ -284,7 +284,7 @@ Game >> lostBattle: aSpaceShip [
 	aSpaceShip loseShield
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> mercenaryThrowsFor: aSpaceShip [
 
 	| totalThrow |
@@ -294,7 +294,7 @@ Game >> mercenaryThrowsFor: aSpaceShip [
 	^ totalThrow
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> move: aSpaceShip after: aDiceRoll [
 
 	| aDiceRollWithEffect |
@@ -326,7 +326,7 @@ Game >> move: aSpaceShip after: aDiceRoll [
 	self lookForBattle: aSpaceShip
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> obtainOponentShip: aSpaceShip [
 
 	| otherShips |
@@ -355,7 +355,7 @@ Game >> removePermanentEffect: anEffect from: aShipIndex [
 		ifFalse: [ (spaceShips at: aShipIndex) removeEffect: anEffect ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> repeatLastCellEffectOn: anAffectedShip [
 
 	board
@@ -364,7 +364,7 @@ Game >> repeatLastCellEffectOn: anAffectedShip [
 		andIts: spaceShipPositions
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> reversePermanentEffect: anEffect from: aShipIndex [
 
 	| effectApplied |
@@ -390,7 +390,7 @@ Game >> shieldOf: aSpaceShipID [
 	^ (spaceShips at: aSpaceShipID) getShield
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> skippingTurn: aSpaceShip after: aDiceRoll [
 
 	^ aSpaceShip skipTurns or: (aSpaceShip skipATurn: aDiceRoll)
@@ -411,7 +411,7 @@ Game >> start [
 		aDiceRoll := diceSet toss ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> sumTo: aSpaceShip the: aPosition [
 
 	spaceShipPositions
@@ -419,7 +419,7 @@ Game >> sumTo: aSpaceShip the: aPosition [
 		put: ((spaceShipPositions at: aSpaceShip id) sumTo: aPosition)
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> updateNextShipToMove: spaceShipID [
 
 	nextSpaceShipToMove := spaceShipID + 1.
@@ -427,7 +427,7 @@ Game >> updateNextShipToMove: spaceShipID [
 		nextSpaceShipToMove := 1 ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Game >> useCard: aCardEffect from: aShip applyTo: affectedShipOrCellIndex [
 
 	((spaceShips at: aShip) checkForCard: aCardEffect) ifFalse: [

@@ -47,20 +47,20 @@ SpaceShip >> canBattle [
 	^ shield > 0 and: loseTurn = 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> checkForCard: aCardEffect [
 
 	^ hand anySatisfy: [ :effect |
 		  effect == aCardEffect or: [ effect class = aCardEffect class ] ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> drawCard: aCard [
 
 	hand add: aCard
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> getMercenary [
 
 	
@@ -73,7 +73,7 @@ SpaceShip >> getShield [
 	^ shield
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> getShipDeck [
 
 	^ hand size
@@ -146,7 +146,7 @@ SpaceShip >> removeEffect: aCardEffect [
 	effects remove: effectToRemove
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> reverseEffect: anEffectToReverse [
 
 	| oldEffect reversedEffect |
@@ -159,7 +159,7 @@ SpaceShip >> reverseEffect: anEffectToReverse [
 	effects add: reversedEffect
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpaceShip >> searchForIncrementalEffect [
 
 	| incrementalEffects |

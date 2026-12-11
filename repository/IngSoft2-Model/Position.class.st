@@ -47,19 +47,19 @@ Position >> position [
 	^ position
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Position >> replacePositionWith: aPosition [
 
 	^ self class at: aPosition position withLaps: lap
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Position >> sumPositionTo: aPosition [
 
 	^ self class at: aPosition position withLaps: lap
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Position >> sumTo: aPosition [
 
 	^ self class

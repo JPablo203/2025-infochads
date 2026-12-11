@@ -14,7 +14,7 @@ WormHoleEffect class >> with: aDestination [
 	^ self new initializeWith: aDestination
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 WormHoleEffect >> applyToSpaceShip: aPosition [
 
 	^ Position at: destination withLaps: 0

@@ -11,13 +11,13 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Card >> affectsMovement [
 
 	^ 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Card >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	self subclassResponsibility
@@ -53,7 +53,7 @@ Card >> isReverse [
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Card >> originalCard [
 
 	^ self
@@ -65,7 +65,7 @@ Card >> reversed [
 	^ Reversal reversing: self
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Card >> targetIndexBasedOn: aTargetIndex [
 
 	^ aTargetIndex

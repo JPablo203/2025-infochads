@@ -25,25 +25,25 @@ AtomicBombEffect class >> with: aDesplacement [
 	^ self new initializedWith: aDesplacement
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 AtomicBombEffect >> applyToAllSpaceShips: aPosition [
 
 	^ Position at: 0 withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 AtomicBombEffect >> applyToSpaceShip: aPosition [
 
 	^ Position at: 0 withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 AtomicBombEffect >> damageAllShields [
 
 	^ true
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 AtomicBombEffect >> initializedWith: aDesplacement [
 
 	desplacement := aDesplacement

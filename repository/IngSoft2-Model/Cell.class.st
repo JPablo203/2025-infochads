@@ -14,7 +14,7 @@ Cell class >> has: effect [
 	^ self new initializeWithA: effect 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions [
 
 	spaceShipPositions
@@ -24,20 +24,20 @@ Cell >> affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions [
 					  (spaceShipPositions at: aSpaceShip id) position))
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> affectTheShieldOf: aSpaceShip [
 
 	effect damageShield ifTrue: [ aSpaceShip loseShield ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> affectTheShieldOfAll: spaceShips [
 
 	effect damageAllShields ifTrue: [
 		spaceShips do: [ :ship | ship loseShield ] ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> dontAffect: aSpaceShip butInstedAffectAll: spaceShips thatArePlacedIn: spaceShipPositions [
 
 	spaceShips do: [ :ship |
@@ -55,7 +55,7 @@ Cell >> effect [
 	^ effect 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> giveCardToShip: aSpaceShip [
 
 	effect giveCardToShip: aSpaceShip
@@ -79,7 +79,7 @@ Cell >> reversed [
 	^ CellReversed wrapping: self
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
 
 	self affectOnly: aSpaceShip thatIsPlacedIn: spaceShipPositions. "BH,HP,HSP"
@@ -95,7 +95,7 @@ Cell >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositi
 	self affectTheShieldOfAll: spaceShips
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Cell >> takeWormHoleActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
 
 	effect isWormHole ifTrue: [

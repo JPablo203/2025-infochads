@@ -45,7 +45,7 @@ WormHole >> exit [
 	^ exit
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 WormHole >> intializeStartingAt: aPosition endingAt: anotherPosition [
 
 	entry := aPosition.
@@ -56,7 +56,7 @@ WormHole >> intializeStartingAt: aPosition endingAt: anotherPosition [
 	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 WormHole >> mustBeWithInLimits: aBoardSize [
 
 	self verifyExistanceOfWormHole ifFalse: [ ^ self ].
@@ -65,21 +65,21 @@ WormHole >> mustBeWithInLimits: aBoardSize [
 	self the: exit mustBeInside: aBoardSize
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 WormHole >> the: aPosition cannotBeEqualTo: anotherPosition [
 
 	aPosition = anotherPosition ifTrue: [
 		Error signal: 'The WormHole Entry cannot be the exit.' ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 WormHole >> the: position mustBeInside: aBoardsize [
 
 	(position < aBoardsize and: position >= 1) ifFalse: [
 		Error signal: 'WormHole exit must be within board limits.' ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 WormHole >> verifyExistanceOfWormHole [
 
 	^ (exit = entry and: entry = 1)

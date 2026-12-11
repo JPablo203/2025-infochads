@@ -25,13 +25,13 @@ MoonWalkEffect class >> with: aDesplacement [
 	^ self new initializeWith: aDesplacement
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 MoonWalkEffect >> applyToAllSpaceShips: aPosition [
 
 	^ Position at: aPosition - desplacement withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 MoonWalkEffect >> initializeWith: aDisplacement [
 
 	desplacement := aDisplacement

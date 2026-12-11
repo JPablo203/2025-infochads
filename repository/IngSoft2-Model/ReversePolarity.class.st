@@ -5,7 +5,7 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 ReversePolarity >> applyTo: aGame from: aShip applyTo: aTargetedCell [
 
 	aGame applyReversePolarityOfCell: aTargetedCell 

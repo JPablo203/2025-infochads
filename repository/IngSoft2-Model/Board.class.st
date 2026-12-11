@@ -28,7 +28,7 @@ Board class >> withSize: aBoardSize composedOf: aWormHole andACellConfiguration:
 		  andConfiguration: aConfigDiceSet
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Board >> applyEffecOfPowerUpUponA: aSpaceShip andAll: spaceShips andIts: spaceShipPositions [
 
 	| cell |
@@ -41,7 +41,7 @@ Board >> applyEffecOfPowerUpUponA: aSpaceShip andAll: spaceShips andIts: spaceSh
 		thatArePlaced: spaceShipPositions
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Board >> applyLastEffectPowerUpUponA: aSpaceShip andAll: spaceShips andIts: spaceShipPositions [
 
 	lastEffectApplied
@@ -50,7 +50,7 @@ Board >> applyLastEffectPowerUpUponA: aSpaceShip andAll: spaceShips andIts: spac
 		thatArePlaced: spaceShipPositions
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Board >> applyWormHoleUponA: aSpaceShip andAll: spaceShips andIts: spaceShipPositions [
     | cell |
     cell := gameBoard at: (spaceShipPositions at: aSpaceShip id) position.
@@ -90,7 +90,7 @@ Board >> lastAppliedEffect: aCellEffect [
 	lastEffectApplied := aCellEffect
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Board >> limitAdjustmentAt: aPosition with: totalLaps [
 
 	aPosition position <= 0 ifTrue: [
@@ -109,7 +109,7 @@ Board >> limitAdjustmentAt: aPosition with: totalLaps [
 		  withLaps: aPosition position // boardSize
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Board >> placeWormHole [
 
 	wormHole verifyExistanceOfWormHole ifFalse: [ ^ self ].
@@ -130,7 +130,7 @@ Board >> reversePolarityAt: aCellIndex [
 	gameBoard at:aCellIndex put: updatedCell.
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Board >> the: aPosition hasReached: totalLaps [
 
 	^ aPosition position + (aPosition lap * boardSize)

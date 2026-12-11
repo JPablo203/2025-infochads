@@ -20,7 +20,7 @@ DiceSet >> initializeWith: aSackOfDices [
 	sackOfDices := aSackOfDices.
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 DiceSet >> toss [
 
 	^ sackOfDices sum: [ :dice | dice roll ]

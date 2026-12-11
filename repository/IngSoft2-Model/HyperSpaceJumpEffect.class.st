@@ -25,19 +25,19 @@ HyperSpaceJumpEffect class >> with: aDesplacement [
 	^ self new initializeWith: aDesplacement
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 HyperSpaceJumpEffect >> applyToSpaceShip: aPosition [
 
 	^ Position at: aPosition + desplacement withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 HyperSpaceJumpEffect >> damageShield [
 
 	^ true
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 HyperSpaceJumpEffect >> initializeWith: aDesplacement [
 
 	desplacement := aDesplacement.

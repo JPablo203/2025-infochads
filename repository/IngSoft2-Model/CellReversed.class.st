@@ -38,7 +38,7 @@ CellReversed >> reversed [
 	^ originalCell
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 CellReversed >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
 
 	originalCell effect isGlobal ifTrue: [ ^ self ].
@@ -51,7 +51,7 @@ CellReversed >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceSh
 	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 CellReversed >> takeWormHoleActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
 
 	originalCell effect isWormHole ifTrue: [

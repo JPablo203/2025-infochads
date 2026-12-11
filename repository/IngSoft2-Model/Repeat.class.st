@@ -5,7 +5,7 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Repeat >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	aGame repeatLastCellEffectOn: aTarget

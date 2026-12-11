@@ -5,19 +5,19 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Acceleration >> affectsMovement [
 
 	^ 1
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Acceleration >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	aGame addPermanentEffect: self to: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Acceleration >> targetIndexBasedOn: aTargetIndex [
 
 	^ 0

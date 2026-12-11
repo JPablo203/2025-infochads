@@ -5,31 +5,31 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> applyToAllSpaceShips: aPosition [
 
 	^ Position at: aPosition withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> applyToSpaceShip: aPosition [
 
 	^ Position at: aPosition withLaps: 0
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> damageAllShields [
 
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> damageShield [
 
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Effect >> giveCardToShip: aSpaceShip [
 
 	"Los efectos no otorgan cartas"

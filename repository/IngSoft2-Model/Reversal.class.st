@@ -27,13 +27,13 @@ Reversal >> = anObject [
 	^ false
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Reversal >> affectsMovement [
 
 	^ (targetEffect affectsMovement) *(-1)
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Reversal >> applyTo: aGame from: aShip applyTo: aTarget [
 
 	| trueTarget |
@@ -41,7 +41,7 @@ Reversal >> applyTo: aGame from: aShip applyTo: aTarget [
 	aGame reversePermanentEffect: targetEffect from: trueTarget
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Reversal >> getAlly [
 
 	^ targetEffect getAlly
@@ -65,13 +65,13 @@ Reversal >> isReverse [
 	^ true
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Reversal >> modifyThrow: aTotalThrow using: aDiceSet [
 
 	^ aTotalThrow - aDiceSet toss
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Reversal >> originalCard [
 
 	^ targetEffect originalCard
@@ -83,7 +83,7 @@ Reversal >> reversed [
 	^ targetEffect
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Reversal >> reversedEffect [
 
 	^ targetEffect

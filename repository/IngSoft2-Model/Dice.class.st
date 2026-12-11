@@ -30,7 +30,7 @@ Dice >> initializeWithSides: aNumberOfSides [
 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 Dice >> roll [
 
 	^ numberOfSides atRandom
