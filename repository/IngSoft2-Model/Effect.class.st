@@ -30,9 +30,9 @@ Effect >> damageShield [
 ]
 
 { #category : 'as yet unclassified' }
-Effect >> giveCardToShip [
+Effect >> giveCardToShip: aSpaceShip [
 
-	^ self
+	"Los efectos no otorgan cartas"
 ]
 
 { #category : 'testing' }

@@ -58,8 +58,7 @@ Cell >> effect [
 { #category : 'as yet unclassified' }
 Cell >> giveCardToShip: aSpaceShip [
 
-	aSpaceShip drawCard: (effect giveCardToShip).
-					  
+	effect giveCardToShip: aSpaceShip
 ]
 
 { #category : 'initialization' }

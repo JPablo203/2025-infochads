@@ -15,9 +15,9 @@ CardGiverEffect class >> with: aCardDeck [
 ]
 
 { #category : 'as yet unclassified' }
-CardGiverEffect >> giveCardToShip [
+CardGiverEffect >> giveCardToShip: aSpaceShip [
 
-	^ cardDeck drawRandomCard
+	aSpaceShip drawCard: cardDeck drawRandomCard
 ]
 
 { #category : 'initialization' }

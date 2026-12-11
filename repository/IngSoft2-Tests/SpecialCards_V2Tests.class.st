@@ -645,6 +645,7 @@ SpecialCards_V2Tests >> testWhenReversePolarityCardIsAppliedOnANoEffectCellThenN
 	self assert: (aGame positionOf: 2) equals: 11.
 	self assert: (aGame positionOf: 3) equals: 6. 
 	self assert: (aGame getCardDeckSizeOf: 1) equals:1.
+	self assert: (aGame getCardDeckSizeOf: 2) equals:2.
 	"Dejo que la carta se pueda aplicar en una posible Interacion del proyecto las celdas puedan mutar y el jugador quiere plantar el reverse para afectar a los demas o beneficiarse"
 	
 
