@@ -147,7 +147,6 @@ Game >> chooseMercenary: aMercenarySpaceShip for: aSpaceShip [
 	| employerShip mercShip |
 	employerShip := spaceShips at: aSpaceShip.
 	mercShip := spaceShips at: aMercenarySpaceShip.
-	(spaceShips  anySatisfy: [ :ship | ship getMercenary anySatisfy:[:contract | contract getAlly = mercShip] ]).
 	employerShip setMercenary: mercShip .
 ]
 

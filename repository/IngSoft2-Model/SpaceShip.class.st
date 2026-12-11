@@ -49,11 +49,9 @@ SpaceShip >> canBattle [
 
 { #category : 'as yet unclassified' }
 SpaceShip >> checkForCard: aCardEffect [
-	
-	
-	^hand anySatisfy: [ :effect | effect class = aCardEffect class ].
-	
-	
+
+	^ hand anySatisfy: [ :effect |
+		  effect == aCardEffect or: [ effect class = aCardEffect class ] ]
 ]
 
 { #category : 'as yet unclassified' }
@@ -129,8 +127,10 @@ SpaceShip >> rechargableShield: aDiceRoll [
 SpaceShip >> removeCardFromDeck: aCardEffect [
 
 	| aCardToRemove |
-	aCardToRemove:= hand detect:[:aCard | aCard class = aCardEffect class].
-	hand remove:aCardToRemove
+	aCardToRemove := hand
+		detect: [ :aCard | aCard == aCardEffect ]
+		ifNone: [ hand detect: [ :aCard | aCard class = aCardEffect class ] ].
+	hand remove: aCardToRemove
 ]
 
 { #category : 'target resize' }
@@ -150,7 +150,9 @@ SpaceShip >> removeEffect: aCardEffect [
 SpaceShip >> reverseEffect: anEffectToReverse [
 
 	| oldEffect reversedEffect |
-	oldEffect := effects detect: [ :effect | effect = anEffectToReverse ].
+	oldEffect := effects
+		             detect: [ :effect | effect = anEffectToReverse ]
+		             ifNone: [ ^ self ].
 
 	reversedEffect := oldEffect reversed.
 	effects remove: oldEffect.
