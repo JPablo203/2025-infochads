@@ -40,3 +40,9 @@ Effect >> isGlobal [
 
 	^ false
 ]
+
+{ #category : 'testing' }
+Effect >> isWormHole [
+
+	^ false
+]

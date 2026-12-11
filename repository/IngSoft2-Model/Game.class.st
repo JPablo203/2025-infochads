@@ -65,6 +65,18 @@ Game >> addPermanentEffect: anEffect to: anAffectedShip [
 ]
 
 { #category : 'as yet unclassified' }
+Game >> adjustAllShipLimits [
+
+	spaceShips do: [ :ship |
+		self
+			sumTo: ship
+			the:
+			(board
+				 limitAdjustmentAt: (spaceShipPositions at: ship id)
+				 with: laps) ]
+]
+
+{ #category : 'as yet unclassified' }
 Game >> affectedRoll: aDiceRoll of:aSpaceShip [
 
 	| extraPositionsByEffect |
@@ -288,9 +300,11 @@ Game >> move: aSpaceShip after: aDiceRoll [
 
 	| aDiceRollWithEffect |
 	(self skippingTurn: aSpaceShip after: aDiceRoll) ifTrue: [ ^ self ].
-	
-	aDiceRollWithEffect:=self affectedRoll:aDiceRoll of:aSpaceShip.
-	self sumTo: aSpaceShip the: (Position at: aDiceRollWithEffect withLaps: 0).
+
+	aDiceRollWithEffect := self affectedRoll: aDiceRoll of: aSpaceShip.
+	self
+		sumTo: aSpaceShip
+		the: (Position at: aDiceRollWithEffect withLaps: 0).
 
 	self sumTo: aSpaceShip the: (board
 			 limitAdjustmentAt: (spaceShipPositions at: aSpaceShip id)
@@ -301,15 +315,14 @@ Game >> move: aSpaceShip after: aDiceRoll [
 		andAll: spaceShips
 		andIts: spaceShipPositions.
 
-	self
-		replacePositionOf: aSpaceShip
-		with:
-		(board positionAfterWormHole: (spaceShipPositions at: aSpaceShip id)).
+	self adjustAllShipLimits.
 
-	spaceShips do: [ :ship |
-		self sumTo: ship the: (board
-				 limitAdjustmentAt: (spaceShipPositions at: ship id)
-				 with: laps) ].
+	board
+		applyWormHoleUponA: aSpaceShip
+		andAll: spaceShips
+		andIts: spaceShipPositions.
+
+	self adjustAllShipLimits.
 
 	self lookForBattle: aSpaceShip
 ]
@@ -350,16 +363,6 @@ Game >> repeatLastCellEffectOn: anAffectedShip [
 		applyLastEffectPowerUpUponA: (spaceShips at: anAffectedShip)
 		andAll: spaceShips
 		andIts: spaceShipPositions
-]
-
-{ #category : 'as yet unclassified' }
-Game >> replacePositionOf: aSpaceShip with: aPosition [
-
-	spaceShipPositions
-		at: aSpaceShip id
-		put:
-		((spaceShipPositions at: aSpaceShip id) replacePositionWith:
-			 aPosition)
 ]
 
 { #category : 'as yet unclassified' }

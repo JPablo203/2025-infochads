@@ -67,6 +67,12 @@ Cell >> initializeWithA: anEffect [
 	effect := anEffect
 ]
 
+{ #category : 'testing' }
+Cell >> isWormHole [
+
+	^ effect isWormHole
+]
+
 { #category : 'converting' }
 Cell >> reversed [
 
@@ -87,4 +93,14 @@ Cell >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositi
 	self affectTheShieldOf: aSpaceShip.
 
 	self affectTheShieldOfAll: spaceShips
+]
+
+{ #category : 'as yet unclassified' }
+Cell >> takeWormHoleActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
+
+	effect isWormHole ifTrue: [
+		self
+			takeActionOver: aSpaceShip
+			or: spaceShips
+			thatArePlaced: spaceShipPositions ]
 ]

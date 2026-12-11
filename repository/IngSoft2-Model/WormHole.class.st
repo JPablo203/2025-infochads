@@ -34,10 +34,15 @@ WormHole class >> wormHoleExitMustNotBeEntry: aWormHole [
 ]
 
 { #category : 'accessing' }
-WormHole >> if: aPosition isPlacedAt: oneEntry mustComeOutAt: anotherEntry [
+WormHole >> entry [
 
-	aPosition = oneEntry ifTrue: [ ^ anotherEntry ].
-	^ aPosition
+	^ entry
+]
+
+{ #category : 'accessing' }
+WormHole >> exit [
+
+	^ exit
 ]
 
 { #category : 'as yet unclassified' }
@@ -49,24 +54,6 @@ WormHole >> intializeStartingAt: aPosition endingAt: anotherPosition [
 		self the: entry cannotBeEqualTo: exit ].
 	 "iF entry = exit = 0 Then is valid BUT the WH doesnt exist"
 	
-]
-
-{ #category : 'as yet unclassified' }
-WormHole >> moveifWormHole: aPosition [
-
-	| auxiliaryPosition |
-	auxiliaryPosition := self
-		                     if: aPosition
-		                     isPlacedAt: entry
-		                     mustComeOutAt: exit.
-	aPosition = entry ifFalse: [
-		auxiliaryPosition := self
-			                     if: auxiliaryPosition
-			                     isPlacedAt: exit
-			                     mustComeOutAt: entry ].
-
-
-	^ auxiliaryPosition
 ]
 
 { #category : 'as yet unclassified' }

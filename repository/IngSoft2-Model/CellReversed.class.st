@@ -20,6 +20,12 @@ CellReversed >> initializeWith: aCell [
 	originalCell := aCell
 ]
 
+{ #category : 'testing' }
+CellReversed >> isWormHole [
+
+	^ originalCell isWormHole
+]
+
 { #category : 'accessing' }
 CellReversed >> originalCell [
 
@@ -43,4 +49,14 @@ CellReversed >> takeActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceSh
 			originalCell giveCardToShip: ship.
 			originalCell affectTheShieldOf: ship ] ]
 	
+]
+
+{ #category : 'as yet unclassified' }
+CellReversed >> takeWormHoleActionOver: aSpaceShip or: spaceShips thatArePlaced: spaceShipPositions [
+
+	originalCell effect isWormHole ifTrue: [
+		self
+			takeActionOver: aSpaceShip
+			or: spaceShips
+			thatArePlaced: spaceShipPositions ]
 ]
